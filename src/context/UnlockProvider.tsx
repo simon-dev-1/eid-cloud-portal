@@ -1,5 +1,6 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { config } from '../config';
 import { UnlockContext } from './unlock-context';
 
 import type { UnlockContextValue, UnlockData } from './unlock-context';
@@ -9,11 +10,52 @@ interface UnlockProviderProps {
   children: ReactNode;
 }
 
+// Events that count as user activity and reset the idle auto-lock timer.
+const ACTIVITY_EVENTS: readonly (keyof WindowEventMap)[] = [
+  'pointerdown',
+  'keydown',
+  'mousemove',
+  'wheel',
+  'scroll',
+  'touchstart',
+];
+
 export const UnlockProvider = ({ children }: UnlockProviderProps) => {
   const [data, setData] = useState<UnlockData | null>(null);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const unlock = useCallback((next: UnlockData) => setData(next), []);
   const lock = useCallback(() => setData(null), []);
+
+  // Auto-lock the vault after a period of inactivity while it is unlocked.
+  useEffect(() => {
+    if (data === null) {
+      return;
+    }
+
+    const clearTimer = () => {
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
+    };
+
+    const resetTimer = () => {
+      clearTimer();
+      idleTimerRef.current = setTimeout(lock, config.idleLockTimeoutMs);
+    };
+
+    ACTIVITY_EVENTS.forEach((event) =>
+      window.addEventListener(event, resetTimer, { passive: true }),
+    );
+
+    resetTimer();
+
+    return () => {
+      clearTimer();
+      ACTIVITY_EVENTS.forEach((event) => window.removeEventListener(event, resetTimer));
+    };
+  }, [data, lock]);
 
   const value = useMemo<UnlockContextValue>(
     () => ({

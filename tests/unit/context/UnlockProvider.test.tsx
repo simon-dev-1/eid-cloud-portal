@@ -1,7 +1,12 @@
 import { act, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { config } from '../../../src/config';
 import { UnlockProvider } from '../../../src/context/UnlockProvider';
 import { useUnlock } from '../../../src/context/unlock-context';
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const Probe = () => {
   const { isUnlocked, displayName, unlock, lock } = useUnlock();
@@ -38,6 +43,25 @@ describe('UnlockProvider', () => {
     expect(screen.getByTestId('displayName')).toHaveTextContent('Max Muster');
 
     act(() => screen.getByText('lock').click());
+    expect(screen.getByTestId('isUnlocked')).toHaveTextContent('false');
+    expect(screen.getByTestId('displayName')).toHaveTextContent('');
+  });
+
+  it('auto-locks after the idle timeout', () => {
+    vi.useFakeTimers();
+
+    render(
+      <UnlockProvider>
+        <Probe />
+      </UnlockProvider>,
+    );
+
+    act(() => screen.getByText('unlock').click());
+    expect(screen.getByTestId('isUnlocked')).toHaveTextContent('true');
+
+    act(() => {
+      vi.advanceTimersByTime(config.idleLockTimeoutMs + 1);
+    });
     expect(screen.getByTestId('isUnlocked')).toHaveTextContent('false');
     expect(screen.getByTestId('displayName')).toHaveTextContent('');
   });
