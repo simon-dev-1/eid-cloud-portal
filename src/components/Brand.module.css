@@ -11,9 +11,8 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-sm);
-  color: #ffffff;
-  background: var(--accent-red);
-  box-shadow: 0 0 0 1px rgba(250, 4, 4, 0.3);
+  color: var(--accent-red);
+  background: var(--accent-red-soft);
 }
 
 .name {

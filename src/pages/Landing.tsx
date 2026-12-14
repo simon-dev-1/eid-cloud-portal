@@ -18,35 +18,30 @@ const howItWorks = [
   {
     number: '01',
     icon: KeyIcon,
-    tone: 'toneTeal',
     title: 'Request',
     body: "Tap 'Unlock with e-ID'. The app starts a verification with the Swiss e-ID verifier.",
   },
   {
     number: '02',
     icon: ScanIcon,
-    tone: 'toneBlue',
     title: 'Scan',
     body: 'A QR code appears. Scan it with the swiyu Wallet app.',
   },
   {
     number: '03',
     icon: ShieldIcon,
-    tone: 'toneRed',
     title: 'Approve',
     body: "The wallet shows exactly what's requested — only your name — and asks you to approve.",
   },
   {
     number: '04',
     icon: EyeOffIcon,
-    tone: 'toneTeal',
     title: 'Verify',
     body: 'The verifier checks your e-ID against the Swiss trust infrastructure: issuer, status, and holder binding.',
   },
   {
     number: '05',
     icon: LockOpenIcon,
-    tone: 'toneBlue',
     title: 'Unlock',
     body: 'On success, your vault key is released to your browser and your files decrypt locally.',
   },
@@ -55,19 +50,16 @@ const howItWorks = [
 const features = [
   {
     icon: LockIcon,
-    tone: 'toneTeal',
     title: 'Client-side encryption',
     body: 'Files are encrypted in your browser before they ever leave your device.',
   },
   {
     icon: EyeOffIcon,
-    tone: 'toneBlue',
     title: 'Zero-knowledge',
     body: 'Your master key stays in your hands, so the host can never read your files.',
   },
   {
     icon: ShieldIcon,
-    tone: 'toneRed',
     title: 'Swiss e-ID',
     body: 'Identity verified through the Swiss e-ID (swiyu) trust infrastructure.',
   },
@@ -119,7 +111,7 @@ export const Landing = () => (
           return (
             <div key={step.number} className={styles.step}>
               <span className={styles.stepNumber}>{step.number}</span>
-              <span className={`${styles.stepIcon} ${styles[step.tone]}`}>
+              <span className={styles.stepIcon}>
                 <Icon size={20} />
               </span>
               <div className={styles.stepContent}>
@@ -139,7 +131,7 @@ export const Landing = () => (
           const Icon = feature.icon;
           return (
             <div key={feature.title} className={styles.card}>
-              <span className={`${styles.cardIcon} ${styles[feature.tone]}`}>
+              <span className={styles.cardIcon}>
                 <Icon size={22} />
               </span>
               <h3 className={styles.cardTitle}>{feature.title}</h3>

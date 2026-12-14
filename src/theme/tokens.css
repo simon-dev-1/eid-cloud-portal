@@ -19,13 +19,9 @@
   --color-danger-hover: #ff7a7a;
   --color-success: #3ddc97;
 
-  /* ─── Accents (steps, features, identity) ──────────────────── */
+  /* ─── Accent (identity) ────────────────────────────────────── */
   --accent-red: #fa0404;
   --accent-red-soft: rgba(250, 4, 4, 0.16);
-  --accent-teal: #92d4c7;
-  --accent-teal-soft: rgba(146, 212, 199, 0.16);
-  --accent-blue: #7fb2d9;
-  --accent-blue-soft: rgba(127, 178, 217, 0.16);
 
   /* ─── Effects ──────────────────────────────────────────────── */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);

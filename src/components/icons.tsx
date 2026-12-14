@@ -105,22 +105,6 @@ export const LockOpenIcon = (props: IconProps) => (
   </svg>
 );
 
-export const SwissCrossIcon = (props: IconProps) => {
-  const { size = 24, ...rest } = props;
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      {...rest}
-    >
-      <path d="M10 5h4v5h5v4h-5v5h-4v-5H5v-4h5z" />
-    </svg>
-  );
-};
-
 export const GitHubIcon = (props: IconProps) => {
   const { size = 24, ...rest } = props;
   return (

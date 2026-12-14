@@ -191,6 +191,8 @@
   height: 40px;
   flex-shrink: 0;
   border-radius: var(--radius-md);
+  color: var(--accent-red);
+  background: var(--accent-red-soft);
 }
 
 .stepContent {
@@ -242,6 +244,8 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
+  color: var(--accent-red);
+  background: var(--accent-red-soft);
 }
 
 .cardTitle {
@@ -253,22 +257,6 @@
 .cardBody {
   color: var(--color-text-muted);
   font-size: 0.9375rem;
-}
-
-/* ─── Accent tones ────────────────────────────────────────────── */
-.toneTeal {
-  color: var(--accent-teal);
-  background: var(--accent-teal-soft);
-}
-
-.toneBlue {
-  color: var(--accent-blue);
-  background: var(--accent-blue-soft);
-}
-
-.toneRed {
-  color: var(--accent-red);
-  background: var(--accent-red-soft);
 }
 
 /* ─── Footer ──────────────────────────────────────────────────── */
