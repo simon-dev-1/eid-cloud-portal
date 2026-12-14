@@ -230,6 +230,27 @@
   letter-spacing: 0.04em;
 }
 
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color var(--duration) var(--ease);
+}
+
+.footerLink:hover {
+  color: var(--color-primary);
+}
+
 @media (max-width: 720px) {
   .grid {
     grid-template-columns: 1fr;

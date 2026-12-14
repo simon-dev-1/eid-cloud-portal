@@ -3,6 +3,8 @@ import { Brand } from '../components/Brand';
 import {
   ArrowRightIcon,
   EyeOffIcon,
+  GitHubIcon,
+  GlobeIcon,
   KeyIcon,
   LockIcon,
   ScanIcon,
@@ -123,6 +125,35 @@ export const Landing = () => (
     <footer className={styles.footer}>
       <Brand />
       <p className={styles.footerNote}>Beta · Sandbox Wallet · not a production service</p>
+      <nav className={styles.footerLinks} aria-label="Links">
+        <a
+          href="https://swiyu.admin.ch/en"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.footerLink}
+        >
+          <GlobeIcon size={15} />
+          swiyu — Swiss e-ID
+        </a>
+        <a
+          href="https://github.com/simon-dev-1/eid-cloud-portal"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.footerLink}
+        >
+          <GitHubIcon size={15} />
+          Portal source
+        </a>
+        <a
+          href="https://github.com/simon-dev-1/eid-cloud-service"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.footerLink}
+        >
+          <GitHubIcon size={15} />
+          Service source
+        </a>
+      </nav>
     </footer>
   </div>
 );
