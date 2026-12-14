@@ -70,9 +70,9 @@ export const Landing = () => (
     <header className={styles.nav}>
       <Brand />
       <nav className={styles.navLinks}>
-        <a href="#how-it-works" className={styles.navLink}>
-          How it works
-        </a>
+        <Link to="/info" className={styles.navLink}>
+          About this deployment
+        </Link>
         <Link to="/why" className={styles.navLink}>
           Why eid-cloud
         </Link>
@@ -84,7 +84,7 @@ export const Landing = () => (
 
     <main className={styles.hero}>
       <h1 className={styles.title}>
-        Your files, encrypted.
+        Your most important files, encrypted.
         <br />
         <span className={styles.titleAccent}>Unlocked by your e-ID.</span>
       </h1>
