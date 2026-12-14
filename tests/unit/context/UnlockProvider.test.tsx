@@ -3,9 +3,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { config } from '../../../src/config';
 import { UnlockProvider } from '../../../src/context/UnlockProvider';
 import { useUnlock } from '../../../src/context/unlock-context';
+import { logout } from '../../../src/services/session.service';
+
+vi.mock('../../../src/services/session.service', () => ({
+  logout: vi.fn().mockResolvedValue(undefined),
+}));
+
+const logoutMock = vi.mocked(logout);
 
 afterEach(() => {
   vi.useRealTimers();
+  logoutMock.mockClear();
 });
 
 const Probe = () => {
@@ -64,5 +72,19 @@ describe('UnlockProvider', () => {
     });
     expect(screen.getByTestId('isUnlocked')).toHaveTextContent('false');
     expect(screen.getByTestId('displayName')).toHaveTextContent('');
+  });
+
+  it('logs out of the server session when locking', () => {
+    render(
+      <UnlockProvider>
+        <Probe />
+      </UnlockProvider>,
+    );
+
+    act(() => screen.getByText('unlock').click());
+    expect(logoutMock).not.toHaveBeenCalled();
+
+    act(() => screen.getByText('lock').click());
+    expect(logoutMock).toHaveBeenCalledTimes(1);
   });
 });

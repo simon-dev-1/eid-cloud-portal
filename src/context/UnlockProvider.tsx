@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { config } from '../config';
+import { logout } from '../services/session.service';
 import { UnlockContext } from './unlock-context';
 
 import type { UnlockContextValue, UnlockData } from './unlock-context';
@@ -25,7 +26,12 @@ export const UnlockProvider = ({ children }: UnlockProviderProps) => {
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const unlock = useCallback((next: UnlockData) => setData(next), []);
-  const lock = useCallback(() => setData(null), []);
+  const lock = useCallback(() => {
+    setData(null);
+    // Best-effort server-side logout: the in-memory key is already cleared, and the
+    // cookie expires on its own even if this request fails.
+    void logout().catch(() => {});
+  }, []);
 
   // Auto-lock the vault after a period of inactivity while it is unlocked.
   useEffect(() => {
