@@ -51,7 +51,7 @@
 }
 
 .item:hover {
-  border-color: rgba(91, 140, 255, 0.35);
+  border-color: rgba(146, 212, 199, 0.4);
   transform: translateY(-1px);
 }
 

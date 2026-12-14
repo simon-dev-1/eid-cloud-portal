@@ -18,14 +18,14 @@ const howItWorks = [
   {
     number: '01',
     icon: KeyIcon,
-    tone: 'toneBlue',
+    tone: 'toneTeal',
     title: 'Request',
     body: "Tap 'Unlock with e-ID'. The app starts a verification with the Swiss e-ID verifier.",
   },
   {
     number: '02',
     icon: ScanIcon,
-    tone: 'toneViolet',
+    tone: 'toneBlue',
     title: 'Scan',
     body: 'A QR code appears. Scan it with the swiyu Wallet app.',
   },
@@ -39,14 +39,14 @@ const howItWorks = [
   {
     number: '04',
     icon: EyeOffIcon,
-    tone: 'toneGreen',
+    tone: 'toneTeal',
     title: 'Verify',
     body: 'The verifier checks your e-ID against the Swiss trust infrastructure: issuer, status, and holder binding.',
   },
   {
     number: '05',
     icon: LockOpenIcon,
-    tone: 'toneAmber',
+    tone: 'toneBlue',
     title: 'Unlock',
     body: 'On success, your vault key is released to your browser and your files decrypt locally.',
   },
@@ -55,13 +55,13 @@ const howItWorks = [
 const features = [
   {
     icon: LockIcon,
-    tone: 'toneBlue',
+    tone: 'toneTeal',
     title: 'Client-side encryption',
     body: 'Files are encrypted in your browser before they ever leave your device.',
   },
   {
     icon: EyeOffIcon,
-    tone: 'toneViolet',
+    tone: 'toneBlue',
     title: 'Zero-knowledge',
     body: 'Your master key stays in your hands, so the host can never read your files.',
   },

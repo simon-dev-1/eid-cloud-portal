@@ -1,42 +1,38 @@
 :root {
   color-scheme: dark;
 
-  /* ─── Surfaces ─────────────────────────────────────────────── */
-  --color-bg: #0b0e13;
-  --color-surface: #12161d;
-  --color-surface-raised: #1a2029;
-  --color-border: #242c37;
+  /* ─── Surfaces (deep navy) ─────────────────────────────────── */
+  --color-bg: #001627;
+  --color-surface: #0a2841;
+  --color-surface-raised: #0b253b;
+  --color-border: #24475f;
 
   /* ─── Text ─────────────────────────────────────────────────── */
-  --color-text: #e8ebf0;
-  --color-text-muted: #99a3b3;
+  --color-text: #fcfcfb;
+  --color-text-muted: #8aa3b3;
 
   /* ─── Brand / status ───────────────────────────────────────── */
-  --color-primary: #5b8cff;
-  --color-primary-hover: #7aa2ff;
-  --color-primary-soft: rgba(91, 140, 255, 0.14);
+  --color-primary: #92d4c7;
+  --color-primary-hover: #a9e4d9;
+  --color-primary-soft: rgba(146, 212, 199, 0.14);
   --color-danger: #f05555;
   --color-danger-hover: #ff7a7a;
   --color-success: #3ddc97;
 
   /* ─── Accents (steps, features, identity) ──────────────────── */
-  --accent-red: #e11d2e;
-  --accent-red-soft: rgba(225, 29, 46, 0.16);
-  --accent-blue: #5b8cff;
-  --accent-blue-soft: rgba(91, 140, 255, 0.16);
-  --accent-violet: #a855f7;
-  --accent-violet-soft: rgba(168, 85, 247, 0.16);
-  --accent-green: #3ddc97;
-  --accent-green-soft: rgba(61, 220, 151, 0.16);
-  --accent-amber: #f5a623;
-  --accent-amber-soft: rgba(245, 166, 35, 0.16);
+  --accent-red: #fa0404;
+  --accent-red-soft: rgba(250, 4, 4, 0.16);
+  --accent-teal: #92d4c7;
+  --accent-teal-soft: rgba(146, 212, 199, 0.16);
+  --accent-blue: #7fb2d9;
+  --accent-blue-soft: rgba(127, 178, 217, 0.16);
 
   /* ─── Effects ──────────────────────────────────────────────── */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
-  --glow: 0 0 0 1px rgba(91, 140, 255, 0.25), 0 8px 32px rgba(91, 140, 255, 0.18);
-  --gradient-accent: linear-gradient(135deg, #5b8cff 0%, #a855f7 100%);
+  --glow: 0 0 0 1px rgba(146, 212, 199, 0.25), 0 8px 32px rgba(146, 212, 199, 0.18);
+  --gradient-accent: linear-gradient(135deg, #5eead4 0%, #92d4c7 100%);
 
   /* ─── Shape ────────────────────────────────────────────────── */
   --radius-sm: 6px;

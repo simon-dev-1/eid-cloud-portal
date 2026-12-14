@@ -110,8 +110,8 @@
 .primary:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 1px rgba(91, 140, 255, 0.3),
-    0 12px 40px rgba(91, 140, 255, 0.28);
+    0 0 0 1px rgba(146, 212, 199, 0.3),
+    0 12px 40px rgba(146, 212, 199, 0.28);
 }
 
 .secondary {
@@ -172,7 +172,7 @@
 }
 
 .step:hover {
-  border-color: rgba(91, 140, 255, 0.35);
+  border-color: rgba(146, 212, 199, 0.35);
   transform: translateY(-1px);
 }
 
@@ -232,7 +232,7 @@
 
 .card:hover {
   transform: translateY(-2px);
-  border-color: rgba(91, 140, 255, 0.35);
+  border-color: rgba(146, 212, 199, 0.35);
 }
 
 .cardIcon {
@@ -256,29 +256,19 @@
 }
 
 /* ─── Accent tones ────────────────────────────────────────────── */
+.toneTeal {
+  color: var(--accent-teal);
+  background: var(--accent-teal-soft);
+}
+
 .toneBlue {
   color: var(--accent-blue);
   background: var(--accent-blue-soft);
 }
 
-.toneViolet {
-  color: var(--accent-violet);
-  background: var(--accent-violet-soft);
-}
-
 .toneRed {
   color: var(--accent-red);
   background: var(--accent-red-soft);
-}
-
-.toneGreen {
-  color: var(--accent-green);
-  background: var(--accent-green-soft);
-}
-
-.toneAmber {
-  color: var(--accent-amber);
-  background: var(--accent-amber-soft);
 }
 
 /* ─── Footer ──────────────────────────────────────────────────── */
