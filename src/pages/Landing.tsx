@@ -97,9 +97,6 @@ export const Landing = () => (
           Unlock with e-ID
           <ArrowRightIcon size={18} />
         </Link>
-        <a href="#how-it-works" className={styles.secondary}>
-          How it works
-        </a>
       </div>
     </main>
 
