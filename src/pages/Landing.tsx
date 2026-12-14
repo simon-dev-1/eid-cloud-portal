@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+
 import { Brand } from '../components/Brand';
 import {
   ArrowRightIcon,
@@ -7,42 +8,66 @@ import {
   GlobeIcon,
   KeyIcon,
   LockIcon,
+  LockOpenIcon,
   ScanIcon,
   ShieldIcon,
 } from '../components/icons';
 import styles from './Landing.module.css';
 
-const steps = [
+const howItWorks = [
   {
-    icon: ScanIcon,
-    title: 'Scan',
-    body: 'Scan the QR code with the swiyu Wallet to begin verification.',
-  },
-  {
-    icon: ShieldIcon,
-    title: 'Verify',
-    body: 'Present your e-ID; the verifier confirms your identity.',
-  },
-  {
+    number: '01',
     icon: KeyIcon,
+    tone: 'toneBlue',
+    title: 'Request',
+    body: "Tap 'Unlock with e-ID'. The app starts a verification with the Swiss e-ID verifier.",
+  },
+  {
+    number: '02',
+    icon: ScanIcon,
+    tone: 'toneViolet',
+    title: 'Scan',
+    body: 'A QR code appears. Scan it with the swiyu Wallet app.',
+  },
+  {
+    number: '03',
+    icon: ShieldIcon,
+    tone: 'toneRed',
+    title: 'Approve',
+    body: "The wallet shows exactly what's requested — only your name — and asks you to approve.",
+  },
+  {
+    number: '04',
+    icon: EyeOffIcon,
+    tone: 'toneGreen',
+    title: 'Verify',
+    body: 'The verifier checks your e-ID against the Swiss trust infrastructure: issuer, status, and holder binding.',
+  },
+  {
+    number: '05',
+    icon: LockOpenIcon,
+    tone: 'toneAmber',
     title: 'Unlock',
-    body: 'Your vault key is released and your files decrypt locally.',
+    body: 'On success, your vault key is released to your browser and your files decrypt locally.',
   },
 ];
 
 const features = [
   {
     icon: LockIcon,
+    tone: 'toneBlue',
     title: 'Client-side encryption',
     body: 'Files are encrypted in your browser before they ever leave your device.',
   },
   {
     icon: EyeOffIcon,
+    tone: 'toneViolet',
     title: 'Zero-knowledge',
     body: 'Your master key stays in your hands, so the host can never read your files.',
   },
   {
     icon: ShieldIcon,
+    tone: 'toneRed',
     title: 'Swiss e-ID',
     body: 'Identity verified through the Swiss e-ID (swiyu) trust infrastructure.',
   },
@@ -51,13 +76,14 @@ const features = [
 export const Landing = () => (
   <div className={styles.page}>
     <header className={styles.nav}>
-      <Link to="/" className={styles.navBrand}>
-        <Brand />
-      </Link>
+      <Brand />
       <nav className={styles.navLinks}>
-        <Link to="/info" className={styles.navLink}>
-          About
-        </Link>
+        <a href="#how-it-works" className={styles.navLink}>
+          How it works
+        </a>
+        <a href="#features" className={styles.navLink}>
+          Why eid-cloud
+        </a>
         <Link to="/unlock" className={styles.navCta}>
           Unlock
         </Link>
@@ -65,7 +91,6 @@ export const Landing = () => (
     </header>
 
     <main className={styles.hero}>
-      <span className={styles.badge}>Swiss e-ID · zero-knowledge · beta</span>
       <h1 className={styles.title}>
         Your files, encrypted.
         <br />
@@ -80,38 +105,41 @@ export const Landing = () => (
           Unlock with e-ID
           <ArrowRightIcon size={18} />
         </Link>
-        <Link to="/info" className={styles.secondary}>
+        <a href="#how-it-works" className={styles.secondary}>
           How it works
-        </Link>
+        </a>
       </div>
     </main>
 
-    <section className={styles.section}>
-      <h2 className={styles.sectionTitle}>Three steps to your vault</h2>
-      <div className={styles.grid}>
-        {steps.map((step) => {
+    <section id="how-it-works" className={styles.section}>
+      <h2 className={styles.sectionTitle}>How it works</h2>
+      <div className={styles.timeline}>
+        {howItWorks.map((step) => {
           const Icon = step.icon;
           return (
-            <div key={step.title} className={styles.card}>
-              <span className={styles.cardIcon}>
-                <Icon size={22} />
+            <div key={step.number} className={styles.step}>
+              <span className={styles.stepNumber}>{step.number}</span>
+              <span className={`${styles.stepIcon} ${styles[step.tone]}`}>
+                <Icon size={20} />
               </span>
-              <h3 className={styles.cardTitle}>{step.title}</h3>
-              <p className={styles.cardBody}>{step.body}</p>
+              <div className={styles.stepContent}>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p className={styles.stepBody}>{step.body}</p>
+              </div>
             </div>
           );
         })}
       </div>
     </section>
 
-    <section className={styles.section}>
+    <section id="features" className={styles.section}>
       <h2 className={styles.sectionTitle}>Private by design</h2>
       <div className={styles.grid}>
         {features.map((feature) => {
           const Icon = feature.icon;
           return (
             <div key={feature.title} className={styles.card}>
-              <span className={styles.cardIcon}>
+              <span className={`${styles.cardIcon} ${styles[feature.tone]}`}>
                 <Icon size={22} />
               </span>
               <h3 className={styles.cardTitle}>{feature.title}</h3>

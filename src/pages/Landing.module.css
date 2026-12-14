@@ -15,10 +15,6 @@
   padding: var(--space-4) var(--space-6);
 }
 
-.navBrand {
-  text-decoration: none;
-}
-
 .navLinks {
   display: flex;
   align-items: center;
@@ -65,18 +61,6 @@
   margin: 0 auto;
   padding: var(--space-16) var(--space-6) var(--space-12);
   text-align: center;
-}
-
-.badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
-  border: 1px solid rgba(91, 140, 255, 0.25);
-  border-radius: 999px;
-  padding: var(--space-1) var(--space-3);
 }
 
 .title {
@@ -156,6 +140,7 @@
   width: 100%;
   margin: 0 auto;
   padding: var(--space-8) var(--space-6);
+  scroll-margin-top: var(--space-8);
 }
 
 .sectionTitle {
@@ -166,6 +151,66 @@
   margin-bottom: var(--space-6);
 }
 
+/* ─── How it works (timeline) ─────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.step:hover {
+  border-color: rgba(91, 140, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.stepNumber {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  padding-top: var(--space-1);
+}
+
+.stepIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.stepBody {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* ─── Features grid ───────────────────────────────────────────── */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -196,8 +241,6 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
   border-radius: var(--radius-md);
 }
 
@@ -210,6 +253,32 @@
 .cardBody {
   color: var(--color-text-muted);
   font-size: 0.9375rem;
+}
+
+/* ─── Accent tones ────────────────────────────────────────────── */
+.toneBlue {
+  color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+}
+
+.toneViolet {
+  color: var(--accent-violet);
+  background: var(--accent-violet-soft);
+}
+
+.toneRed {
+  color: var(--accent-red);
+  background: var(--accent-red-soft);
+}
+
+.toneGreen {
+  color: var(--accent-green);
+  background: var(--accent-green-soft);
+}
+
+.toneAmber {
+  color: var(--accent-amber);
+  background: var(--accent-amber-soft);
 }
 
 /* ─── Footer ──────────────────────────────────────────────────── */
