@@ -73,9 +73,9 @@ export const Landing = () => (
         <a href="#how-it-works" className={styles.navLink}>
           How it works
         </a>
-        <a href="#features" className={styles.navLink}>
+        <Link to="/why" className={styles.navLink}>
           Why eid-cloud
-        </a>
+        </Link>
         <Link to="/unlock" className={styles.navCta}>
           Unlock
         </Link>
