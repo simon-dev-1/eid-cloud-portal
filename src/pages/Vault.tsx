@@ -1,36 +1,51 @@
 import { useEffect } from 'react';
 
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 
+import { Brand } from '../components/Brand';
 import { FileList } from '../components/FileList';
 import { UploadForm } from '../components/UploadForm';
+import { LockIcon } from '../components/icons';
 import { useUnlock } from '../context/unlock-context';
 import { useFileList } from '../hooks/useFileList';
 import styles from './Vault.module.css';
+
+const initials = (name: string | null): string =>
+  name
+    ? name
+        .trim()
+        .split(/\s+/)
+        .map((part) => part[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase()
+    : '';
 
 const VaultContent = () => {
   const { displayName, lock } = useUnlock();
   const { data, isLoading, error, handlers } = useFileList();
 
   return (
-    <>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Vault</h1>
+    <div className={styles.shell}>
+      <header className={styles.topbar}>
+        <Brand />
         <div className={styles.actions}>
-          <span className={styles.welcome}>Welcome, {displayName}</span>
-          <Link to="/" className={styles.homeLink}>
-            ← Back home
-          </Link>
+          <div className={styles.user}>
+            <span className={styles.avatar}>{initials(displayName)}</span>
+            <span className={styles.welcome}>{displayName}</span>
+          </div>
           <button type="button" className={styles.lock} onClick={lock}>
+            <LockIcon size={16} />
             Lock
           </button>
         </div>
       </header>
 
-      <UploadForm onUploaded={() => void handlers.refresh()} />
-
-      <FileList files={data} isLoading={isLoading} error={error} onDelete={handlers.remove} />
-    </>
+      <main className={styles.main}>
+        <UploadForm onUploaded={() => void handlers.refresh()} />
+        <FileList files={data} isLoading={isLoading} error={error} onDelete={handlers.remove} />
+      </main>
+    </div>
   );
 };
 
@@ -48,9 +63,5 @@ export const Vault = () => {
     return null;
   }
 
-  return (
-    <main className={styles.container}>
-      <VaultContent />
-    </main>
-  );
+  return <VaultContent />;
 };
