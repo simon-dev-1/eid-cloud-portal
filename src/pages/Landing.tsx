@@ -144,7 +144,7 @@ export const Landing = () => (
       <p className={styles.footerNote}>Beta · Sandbox Wallet · not a production service</p>
       <nav className={styles.footerLinks} aria-label="Links">
         <a
-          href="https://swiyu.admin.ch/en"
+          href="https://swiyu.admin.ch/en/electronic-identity"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.footerLink}
