@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Brand } from '../components/Brand';
 import {
   ArrowRightIcon,
+  BookIcon,
   EyeOffIcon,
   GitHubIcon,
   GlobeIcon,
@@ -143,6 +144,10 @@ export const Landing = () => (
       <Brand />
       <p className={styles.footerNote}>Beta · Sandbox Wallet · not a production service</p>
       <nav className={styles.footerLinks} aria-label="Links">
+        <a href="/docs" target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+          <BookIcon size={15} />
+          API docs
+        </a>
         <a
           href="https://swiyu.admin.ch/en/electronic-identity"
           target="_blank"
