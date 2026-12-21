@@ -1,10 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { ApiError, apiClient } from '../../../src/services/api.client';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { ApiError, apiClient, setUnauthorizedHandler } from '../../../src/services/api.client';
 import { mockFetchError, mockFetchResponse, mockGlobalFetch } from '../../test-utils';
 
 describe('api.client', () => {
   beforeEach(() => {
     mockGlobalFetch.mockReset();
+    setUnauthorizedHandler(null);
   });
 
   describe('get', () => {
@@ -79,6 +80,28 @@ describe('api.client', () => {
       mockGlobalFetch.mockResolvedValue(mockFetchResponse({ error: 'Unauthorized' }, false, 401));
 
       await expect(apiClient.get('/api/v1/files')).rejects.toThrow('Unauthorized');
+    });
+
+    it('notifies the unauthorized handler on 401 and still rejects', async () => {
+      const handler = vi.fn();
+      setUnauthorizedHandler(handler);
+      mockGlobalFetch.mockResolvedValue(
+        mockFetchResponse({ message: 'Invalid or expired session' }, false, 401),
+      );
+
+      await expect(apiClient.get('/api/v1/files')).rejects.toMatchObject({ status: 401 });
+
+      expect(handler).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not notify the unauthorized handler for other errors', async () => {
+      const handler = vi.fn();
+      setUnauthorizedHandler(handler);
+      mockGlobalFetch.mockResolvedValue(mockFetchResponse({ message: 'Forbidden' }, false, 403));
+
+      await expect(apiClient.get('/api/v1/files')).rejects.toMatchObject({ status: 403 });
+
+      expect(handler).not.toHaveBeenCalled();
     });
 
     it('falls back to a status message for non-JSON bodies', async () => {

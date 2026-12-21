@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { config } from '../../../src/config';
 import { UnlockProvider } from '../../../src/context/UnlockProvider';
 import { useUnlock } from '../../../src/context/unlock-context';
+import { apiClient } from '../../../src/services/api.client';
 import { logout } from '../../../src/services/session.service';
+import { mockFetchResponse, mockGlobalFetch } from '../../test-utils';
 
 vi.mock('../../../src/services/session.service', () => ({
   logout: vi.fn().mockResolvedValue(undefined),
@@ -86,5 +88,28 @@ describe('UnlockProvider', () => {
 
     act(() => screen.getByText('lock').click());
     expect(logoutMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('locks and clears the vault when an API request returns 401', async () => {
+    mockGlobalFetch.mockResolvedValueOnce(
+      mockFetchResponse({ message: 'Invalid or expired session' }, false, 401),
+    );
+
+    render(
+      <UnlockProvider>
+        <Probe />
+      </UnlockProvider>,
+    );
+
+    act(() => screen.getByText('unlock').click());
+    expect(screen.getByTestId('isUnlocked')).toHaveTextContent('true');
+
+    await act(async () => {
+      await apiClient.get('/api/v1/files').catch(() => {});
+    });
+
+    expect(screen.getByTestId('isUnlocked')).toHaveTextContent('false');
+    expect(screen.getByTestId('displayName')).toHaveTextContent('');
+    expect(logoutMock).not.toHaveBeenCalled();
   });
 });

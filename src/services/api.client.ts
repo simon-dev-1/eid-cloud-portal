@@ -20,6 +20,18 @@ interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: BodyInit | object;
 }
 
+type UnauthorizedHandler = () => void;
+
+let unauthorizedHandler: UnauthorizedHandler | null = null;
+
+/**
+ * Registers a callback invoked when the API rejects a request with 401, e.g. when the
+ * session cookie has expired. Pass `null` to clear it.
+ */
+export const setUnauthorizedHandler = (handler: UnauthorizedHandler | null): void => {
+  unauthorizedHandler = handler;
+};
+
 const buildUrl = (path: string): string => `${config.apiBaseUrl}${path}`;
 
 const parseErrorMessage = async (response: Response): Promise<string> => {
@@ -53,6 +65,9 @@ const request = async <T>(path: string, options: RequestOptions = {}): Promise<T
   const response = await fetch(buildUrl(path), init);
 
   if (!response.ok) {
+    if (response.status === 401) {
+      unauthorizedHandler?.();
+    }
     throw new ApiError(await parseErrorMessage(response), response.status);
   }
 

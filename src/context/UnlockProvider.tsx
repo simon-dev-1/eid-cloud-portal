@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { config } from '../config';
+import { setUnauthorizedHandler } from '../services/api.client';
 import { logout } from '../services/session.service';
 import { UnlockContext } from './unlock-context';
 
@@ -31,6 +32,13 @@ export const UnlockProvider = ({ children }: UnlockProviderProps) => {
     // Best-effort server-side logout: the in-memory key is already cleared, and the
     // cookie expires on its own even if this request fails.
     void logout().catch(() => {});
+  }, []);
+
+  // A 401 means the server session is gone (expired or invalid): drop the in-memory
+  // key immediately so the vault redirects back to the unlock page.
+  useEffect(() => {
+    setUnauthorizedHandler(() => setData(null));
+    return () => setUnauthorizedHandler(null);
   }, []);
 
   // Auto-lock the vault after a period of inactivity while it is unlocked.
